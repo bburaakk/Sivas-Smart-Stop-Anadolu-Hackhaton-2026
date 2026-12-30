@@ -1,4 +1,4 @@
-# 🚌 Sivas Smart Stop — AI-Powered Public Transit App
+# Sivas Smart Stop — AI-Powered Public Transit App
 
 **Sivas Smart Stop** is an end-to-end intelligent transportation platform that brings a city's bus network directly to the commuters' fingertips through a real-time, interactive application. Machine learning models predict bus arrival delays and passenger crowding at every stop, streaming these predictions directly onto a live map — turning raw transit data into a seamless and predictable daily commute.
 
@@ -16,7 +16,7 @@ Sivas Smart Stop addresses both by putting predictive power directly into the ha
 
 ## What We Built
 
-### 🧠 Three ML Models Running in Production
+### Three ML Models Running in Production
 
 We trained and evaluated **eight model variants per task** — Ridge, Random Forest, Gradient Boosting, XGBoost, LightGBM, CatBoost, a Weighted Blend ensemble, and a Stacking ensemble — selecting the best performer for each:
 
@@ -28,7 +28,7 @@ We trained and evaluated **eight model variants per task** — Ridge, Random For
 
 XGBoost and LightGBM hyperparameters were optimized using **Optuna** (25 trials each). The final models are serialized and served live via a FastAPI backend.
 
-### ⚡ A FastAPI Backend That Thinks in Milliseconds
+### A FastAPI Backend That Thinks in Milliseconds
 
 A lightweight Python API sits between the frontend application and the ML models. It validates every incoming request with Pydantic, converts it to a model-ready DataFrame, runs inference, and returns a structured prediction — instantly updating the user interface. Two endpoints power the core application:
 
@@ -37,7 +37,7 @@ POST /predict/delay   →  { predicted_delay_min, status }
 POST /predict/crowd   →  { predicted_passengers_waiting, crowding_level }
 ```
 
-### 🗺️ A Live Interactive Map Built in React
+### A Live Interactive Map Built in React
 
 The frontend is built specifically for users on the go. When passengers open the app, they see a live map of the city. Buses are tracked and displayed dynamically, adjusting their Estimated Times of Arrival (ETAs) based on current traffic conditions and our AI delay predictions.
 
